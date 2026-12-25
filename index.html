@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONPULSE — Gym Operating System | Smart Gym Management</title>
+  <meta name="description" content="IRONPULSE is the ultra-fast Gym Operating System for Indian gyms. Google Sheets live sync, QR self-joining & attendance, 1-click WhatsApp ID cards & receipts, and 100% data ownership." />
+
+  <!-- Google Fonts: Syne (Ultra-Bold Display), Outfit, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06070b',
+            surface: '#0d1017',
+            surface2: '#131824',
+            crimson: {
+              DEFAULT: '#ef233c',
+              bright: '#ff2a4b',
+              dark: '#b91c1c'
+            },
+            emeraldLive: '#00e676',
+            amberAlert: '#ffab00'
+          },
+          fontFamily: {
+            brand: ['"Syne"', '"Outfit"', 'sans-serif'],
+            display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #06070b;
+      --surface: #0d1017;
+      --crimson: #ef233c;
+      --crimson-bright: #ff2a4b;
+      --emerald: #00e676;
+      --amber: #ffab00;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       ANIMATED LIQUID SVG LOGO WAVES
+       ========================================================================= */
+    @keyframes liquidWaveForward {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes liquidWaveReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .liquid-wave-1 {
+      animation: liquidWaveForward 3.6s linear infinite;
+      will-change: transform;
+    }
+    .liquid-wave-2 {
+      animation: liquidWaveReverse 5.2s linear infinite;
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       AMBIENT LIQUID MORPHING BLOBS (GPU-FRIENDLY)
+       ========================================================================= */
+    @keyframes liquidBlobMorph1 {
+      0%, 100% {
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      33% {
+        border-radius: 68% 32% 46% 54% / 58% 38% 62% 42%;
+        transform: translate3d(24px, -18px, 0) scale(1.06);
+      }
+      66% {
+        border-radius: 35% 65% 58% 42% / 38% 62% 38% 62%;
+        transform: translate3d(-18px, 16px, 0) scale(0.96);
+      }
+    }
+    @keyframes liquidBlobMorph2 {
+      0%, 100% {
+        border-radius: 58% 42% 38% 62% / 52% 48% 52% 48%;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        border-radius: 38% 62% 66% 34% / 42% 58% 42% 58%;
+        transform: translate3d(-26px, 20px, 0) scale(1.08);
+      }
+    }
+    .liquid-blob-1 {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 42, 75, 0.36), rgba(239, 35, 60, 0.08) 60%, transparent 75%);
+      filter: blur(55px);
+      animation: liquidBlobMorph1 13s ease-in-out infinite;
+      will-change: transform, border-radius;
+    }
+    .liquid-blob-2 {
+      background: radial-gradient(circle at 60% 60%, rgba(255, 171, 0, 0.16), rgba(239, 35, 60, 0.14) 55%, transparent 75%);
+      filter: blur(65px);
+      animation: liquidBlobMorph2 16s ease-in-out infinite;
+      will-change: transform, border-radius;
+    }
+
+    /* =========================================================================
+       LIQUID-FILL HOVER PRIMARY CTA BUTTON
+       ========================================================================= */
+    .btn-liquid {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      background: linear-gradient(135deg, #ef233c 0%, #b91c1c 100%);
+      box-shadow: 0 12px 30px -8px rgba(239, 35, 60, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-liquid::before {
+      content: "";
+      position: absolute;
+      left: -20%;
+      top: 100%;
+      width: 140%;
+      height: 220%;
+      background: radial-gradient(circle at 50% 0%, #ff4d6d 0%, #ff2a4b 45%, #ef233c 100%);
+      border-radius: 42%;
+      z-index: -1;
+      transition: top 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s ease;
+    }
+    .btn-liquid:hover::before {
+      top: -35%;
+      transform: rotate(6deg);
+    }
+    .btn-liquid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -6px rgba(255, 42, 75, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .btn-liquid:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================================================
+       GLASSMORPHISM & INTERACTIVE CARDS
+       ========================================================================= */
+    .glass {
+      background: rgba(13, 16, 23, 0.74);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-glow {
+      background: linear-gradient(180deg, rgba(19, 24, 36, 0.85) 0%, rgba(13, 16, 23, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card-glow:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 42, 75, 0.45);
+      box-shadow: 0 22px 46px -16px rgba(239, 35, 60, 0.26);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].gym-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].gym-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ff2a4b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 14px rgba(255, 42, 75, 0.75);
+      cursor: pointer;
+    }
+    input[type="range"].gym-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ff2a4b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 14px rgba(255, 42, 75, 0.75);
+      cursor: pointer;
+    }
+
+    /* Floating WhatsApp Pulse */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      70% { transform: scale(1.38); opacity: 0; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #00e676;
+      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      z-index: -1;
+    }
+
+    /* WhatsApp Chat Background */
+    .wa-chat-bg {
+      background-color: #0b141a;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.28s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    #miniToast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- ==================== 1. STICKY GLASS NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+      <!-- Animated Liquid Brand Mark -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 shrink-0 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_0_12px_rgba(239,35,60,0.5)]" aria-label="IRONPULSE Logo">
+            <defs>
+              <clipPath id="navHexClip">
+                <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" />
+              </clipPath>
+              <linearGradient id="navLiquidGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff4d6d" />
+                <stop offset="100%" stop-color="#b91c1c" />
+              </linearGradient>
+            </defs>
+            <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#111520" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+            <g clip-path="url(#navHexClip)">
+              <!-- Back Liquid Wave -->
+              <path class="liquid-wave-2" d="M0,30 Q16,22 32,30 T64,30 T96,30 T128,30 L128,68 L0,68 Z" fill="rgba(255,42,75,0.45)" />
+              <!-- Front Liquid Wave -->
+              <path class="liquid-wave-1" d="M0,34 Q16,42 32,34 T64,34 T96,34 T128,34 L128,68 L0,68 Z" fill="url(#navLiquidGrad)" />
+            </g>
+            <!-- Barbell + Pulse Emblem -->
+            <path d="M16,32 L24,32 L28,21 L35,43 L39,32 L48,32" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="rgba(255,42,75,0.75)" stroke-width="2" />
+          </svg>
+        </div>
+        <div>
+          <div id="navBrandName" class="font-brand font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">IRONPULSE</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-crimson-bright mt-0.5">Gym Operating System</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+        <a href="#live-preview" class="hover:text-white transition-colors">Live Preview</a>
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#roi-calculator" class="hover:text-white transition-colors">ROI Calculator</a>
+        <a href="#agreement" class="hover:text-white transition-colors">Agreement</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <button onclick="openWhatsAppPlan('Free Live Demo', '₹0')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-liquid text-white font-bold text-xs sm:text-sm cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Book Free Demo
+        </button>
+
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-white/10">
+          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1">
+      <a href="#live-preview" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5">Live Preview</a>
+      <a href="#features" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5">Features</a>
+      <a href="#pricing" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5">Pricing</a>
+      <a href="#roi-calculator" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5">ROI Calculator</a>
+      <a href="#agreement" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5">Service Agreement</a>
+      <a href="#faq" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/5">FAQ</a>
+      <div class="pt-2">
+        <button onclick="openWhatsAppPlan('Free Live Demo', '₹0'); toggleMobileMenu(false);" class="w-full py-3 rounded-xl btn-liquid text-white font-bold text-sm">
+          Book Free Live Demo on WhatsApp
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION + LIQUID MOTION + INTERACTIVE PREVIEW ==================== -->
+  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+    <!-- Ambient Liquid Morphing Blobs -->
+    <div class="liquid-blob-1 absolute -top-24 -left-24 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] pointer-events-none z-0"></div>
+    <div class="liquid-blob-2 absolute top-32 -right-24 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] pointer-events-none z-0"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 text-left">
+          <!-- Liquid Hero Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/12 text-xs sm:text-[13px] font-semibold text-slate-200 mb-6">
+            <svg viewBox="0 0 32 32" class="w-5 h-5 shrink-0">
+              <defs>
+                <clipPath id="badgeHexClip">
+                  <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" />
+                </clipPath>
+              </defs>
+              <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#151926" />
+              <g clip-path="url(#badgeHexClip)">
+                <path class="liquid-wave-1" d="M0,16 Q8,20 16,16 T32,16 T48,16 T64,16 L64,34 L0,34 Z" fill="#ef233c" />
+              </g>
+              <path d="M8,16 L12,16 L14,11 L18,21 L20,16 L24,16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>IRONPULSE &bull; Zero Server Cost &bull; 100% Data Ownership</span>
+          </div>
+
+          <!-- Liquid Animated Wordmark Headline -->
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-tight text-white">
+            The Next-Gen
+            <span class="block mt-1">
+              <svg viewBox="0 0 460 66" class="w-full max-w-[390px] sm:max-w-[440px] h-auto overflow-visible" aria-label="IRONPULSE">
+                <defs>
+                  <clipPath id="heroWordmarkClip">
+                    <text x="0" y="54" font-family="'Syne','Outfit',sans-serif" font-weight="800" font-size="56" letter-spacing="-1">IRONPULSE</text>
+                  </clipPath>
+                  <linearGradient id="heroLiquidFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff4d6d" />
+                    <stop offset="55%" stop-color="#ef233c" />
+                    <stop offset="100%" stop-color="#b91c1c" />
+                  </linearGradient>
+                </defs>
+                <!-- Outline / Base text -->
+                <text x="0" y="54" font-family="'Syne','Outfit',sans-serif" font-weight="800" font-size="56" letter-spacing="-1" fill="#1c2233" stroke="rgba(255,255,255,0.22)" stroke-width="1">IRONPULSE</text>
+                <!-- Animated Liquid Fill inside IRONPULSE -->
+                <g clip-path="url(#heroWordmarkClip)">
+                  <path class="liquid-wave-2" d="M0,22 Q115,8 230,22 T460,22 T690,22 T920,22 L920,76 L0,76 Z" fill="rgba(255,171,0,0.45)" />
+                  <path class="liquid-wave-1" d="M0,26 Q115,40 230,26 T460,26 T690,26 T920,26 L920,76 L0,76 Z" fill="url(#heroLiquidFill)" />
+                </g>
+              </svg>
+            </span>
+            <span class="block text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-200 mt-1">
+              Run Your Entire Gym From One Screen.
+            </span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+            Automate member fees, 7-day expiry reminders, QR self-joining, QR daily attendance, and 1-click WhatsApp ID cards &amp; receipts. Syncs live to your own Google Sheet with zero monthly server bills.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <button onclick="openWhatsAppPlan('Free Live Demo', '₹0')" class="px-6 py-4 rounded-xl btn-liquid text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Book Free Live Demo on WhatsApp
+            </button>
+            <a href="#pricing" class="px-6 py-4 rounded-xl glass hover:bg-white/[0.07] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors">
+              View Pricing Plans &rarr;
+            </a>
+          </div>
+
+          <!-- Trust Metrics Row -->
+          <div class="mt-10 pt-7 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <div class="font-mono font-bold text-lg sm:text-xl text-emeraldLive">₹0</div>
+              <div class="text-xs text-slate-400 mt-0.5">Server Cost</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-lg sm:text-xl text-white">3-Sec</div>
+              <div class="text-xs text-slate-400 mt-0.5">Live Sheet Sync</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-lg sm:text-xl text-white">7-Day</div>
+              <div class="text-xs text-slate-400 mt-0.5">Money-Back</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-lg sm:text-xl text-amberAlert">100%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Data Ownership</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Live App Preview Widget -->
+        <div id="live-preview" class="lg:col-span-6 scroll-mt-24">
+          <div class="rounded-2xl border border-white/12 bg-surface/95 shadow-[0_28px_90px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+            <!-- Browser Window Chrome -->
+            <div class="px-4 py-3 bg-[#090c12] border-b border-white/10 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <div class="px-3 py-1 rounded-md bg-white/[0.04] border border-white/5 font-mono text-[11px] text-slate-400 truncate">
+                ironpulse.app <span id="previewUrlPath" class="text-emeraldLive">/admin</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-emeraldLive">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldLive animate-pulse"></span>
+                Live Sync
+              </div>
+            </div>
+
+            <!-- Interactive Mockup Tabs -->
+            <div class="grid grid-cols-3 border-b border-white/10 bg-[#0b0e15] p-1.5 gap-1.5">
+              <button onclick="switchPreviewTab('admin', this)" class="preview-tab active px-2.5 py-2 rounded-lg text-xs font-bold transition-all bg-crimson text-white cursor-pointer">
+                Admin Dashboard
+              </button>
+              <button onclick="switchPreviewTab('attend', this)" class="preview-tab px-2.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">
+                QR Attendance
+              </button>
+              <button onclick="switchPreviewTab('whatsapp', this)" class="preview-tab px-2.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">
+                WhatsApp ID
+              </button>
+            </div>
+
+            <!-- TAB 1: ADMIN DASHBOARD -->
+            <div id="tab-admin" class="p-4 sm:p-5 space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/8">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Members</div>
+                  <div class="font-mono font-bold text-lg text-white mt-0.5">184</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/8">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Active / Exp</div>
+                  <div class="font-mono font-bold text-lg mt-0.5">
+                    <span class="text-emeraldLive">162</span><span class="text-slate-600">/</span><span class="text-crimson">22</span>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/8">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Month Income</div>
+                  <div class="font-mono font-bold text-base sm:text-lg text-emeraldLive mt-0.5">₹1,48,500</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/8">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Pending Fees</div>
+                  <div class="font-mono font-bold text-base sm:text-lg text-amberAlert mt-0.5">₹14,200</div>
+                </div>
+              </div>
+
+              <!-- 7-Day Expiring Alerts -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amberAlert px-1">
+                  <span>&#9888; 7-Day Expiry Radar</span>
+                  <span class="font-mono">25/12/2026</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#111622] border border-white/8 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-amberAlert"></span>
+                      <span class="font-bold text-sm text-white">Vikram Verma</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">BG-104</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Expires: 28/12/2026 &bull; Due: <span class="text-crimson font-bold">₹500</span></div>
+                  </div>
+                  <button onclick="showMiniToast('WhatsApp Expiry Reminder Sent to Vikram (BG-104)!')" class="px-3 py-1.5 rounded-lg bg-emeraldLive/15 hover:bg-emeraldLive/25 border border-emeraldLive/30 text-emeraldLive text-[11px] font-bold cursor-pointer">
+                    WhatsApp Remind
+                  </button>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#111622] border border-white/8 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-emeraldLive"></span>
+                      <span class="font-bold text-sm text-white">Rahul Sharma</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">BG-101</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">3m Plan &bull; Valid till 24/03/2027 &bull; Full Paid</div>
+                  </div>
+                  <button onclick="showMiniToast('Digital Member ID Card Opened for Rahul (BG-101)!')" class="px-3 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-[11px] font-bold cursor-pointer">
+                    ID / Receipt
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: INTERACTIVE QR ATTENDANCE SIMULATOR -->
+            <div id="tab-attend" class="hidden p-5 text-center space-y-4">
+              <div id="qrSimBefore" class="space-y-4 py-1">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-1"/><path d="M14 20h6"/></svg>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base text-white">QR Self-Attendance (<span class="font-mono text-emeraldLive">?attend=1</span>)</div>
+                  <p class="text-xs text-slate-400 mt-1">Type any 10-digit number to test instant member check-in:</p>
+                </div>
+                <div class="max-w-xs mx-auto">
+                  <input type="tel" id="simPhoneInput" maxlength="10" value="9876543210" placeholder="10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-crimson outline-none text-center font-mono text-base text-white tracking-widest" />
+                </div>
+                <button onclick="simulateQrCheckin()" class="px-6 py-3 rounded-xl btn-liquid text-white font-bold text-xs sm:text-sm cursor-pointer">
+                  &#10003; Mark Present Today
+                </button>
+              </div>
+
+              <div id="qrSimAfter" class="hidden space-y-3 py-2">
+                <div class="w-14 h-14 mx-auto rounded-full bg-emeraldLive/15 border border-emeraldLive/40 flex items-center justify-center text-emeraldLive">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="font-display font-extrabold text-lg text-emeraldLive">WELCOME, VIKRAM VERMA!</div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 font-mono text-xs text-blue-300">
+                  ID: BG-104 &bull; PRESENT (<span id="simPhoneEcho">9876543210</span>)
+                </div>
+                <div class="text-xs text-slate-300 space-y-1.5">
+                  <div>Status: <span class="px-2 py-0.5 rounded-full bg-amberAlert/15 text-amberAlert font-bold">3 DAYS LEFT</span> &bull; Valid Till: <strong class="text-white font-mono">28/12/2026</strong></div>
+                  <div class="inline-block px-3 py-1 rounded-lg bg-crimson/15 border border-crimson/30 text-red-400 font-bold">
+                    &#9888; Pending Fees Alert: ₹500 Due at Desk
+                  </div>
+                </div>
+                <div>
+                  <button onclick="resetQrSim()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer mt-1">
+                    Test Another Number
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: WHATSAPP ID CARD & RECEIPT -->
+            <div id="tab-whatsapp" class="hidden p-4 wa-chat-bg space-y-3">
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#111b21] border border-white/5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-crimson flex items-center justify-center font-brand font-extrabold text-xs text-white">IP</div>
+                  <div>
+                    <div class="text-xs font-bold text-white">Vikram Verma (BG-104)</div>
+                    <div class="text-[10px] text-emeraldLive">1-Click WhatsApp Template</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono text-slate-400">DD/MM/YYYY</span>
+              </div>
+
+              <div class="max-w-[92%] ml-auto rounded-2xl rounded-tr-sm bg-[#005c4b] p-3.5 text-xs text-slate-100 leading-relaxed shadow-md font-mono">
+                <div class="font-bold text-white">*IRONPULSE — MEMBER ID CARD*</div>
+                <div class="text-emerald-200/70">--------------------------</div>
+                <div>Member ID: <strong class="text-white">BG-104</strong></div>
+                <div>Name: <strong class="text-white">Vikram Verma</strong></div>
+                <div>Plan: 3 Months &bull; Valid Till: 28/12/2026</div>
+                <div>Pending Due: <strong class="text-amberAlert">₹500</strong></div>
+                <div class="text-[10px] text-right text-emerald-200/70 mt-1">09:14 AM &#10003;&#10003;</div>
+              </div>
+
+              <div class="max-w-[92%] ml-auto rounded-2xl rounded-tr-sm bg-[#005c4b] p-3.5 text-xs text-slate-100 leading-relaxed shadow-md font-mono">
+                <div class="font-bold text-white">*FEE RECEIPT — ₹2,499 PAID*</div>
+                <div>Date: 25/12/2026 &bull; Mode: UPI</div>
+                <div>Pending Due: ₹0 &bull; Thank you!</div>
+                <div class="text-[10px] text-right text-emerald-200/70 mt-1">09:15 AM &#10003;&#10003;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. FEATURES BENTO GRID ==================== -->
+  <section id="features" class="py-16 sm:py-24 border-t border-white/5 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson-bright">Built for Indian Gyms</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          Everything Your Gym Desk Needs. Nothing It Doesn't.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M14 20h6"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">QR Self-Joining (<span class="font-mono text-sm text-crimson-bright">?join=1</span>)</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            New walk-in members scan your desk QR and fill their own details. You just collect fees and tap Approve.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-emeraldLive/15 border border-emeraldLive/30 flex items-center justify-center text-emeraldLive mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">QR Daily Attendance (<span class="font-mono text-sm text-emeraldLive">?attend=1</span>)</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Members scan at entry, enter their mobile number, and instantly see their active validity and any pending fee due.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-emeraldLive/15 border border-emeraldLive/30 flex items-center justify-center text-emeraldLive mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">1-Click WhatsApp IDs &amp; Receipts</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Send branded Digital Member ID Cards, 7-day expiry reminders, pending due alerts, and fee receipts in one tap.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Google Sheets Sync &amp; Offline Mode</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            3-second live sync across phone &amp; PC. Works even if Wi-Fi drops, and 100% of your data stays in your own Google Drive.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-amberAlert/15 border border-amberAlert/30 flex items-center justify-center text-amberAlert mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Auto IDs (<span class="font-mono text-sm text-blue-300">BG-101+</span>) &amp; Indian Dates</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Automatic sequential member IDs, trainer/batch filters, and clean <span class="font-mono text-xs text-white">DD/MM/YYYY</span> dates everywhere.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Pending Fees &amp; Renewal History</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Track partial payments, clear dues with automatic balance updates, and view full payment &amp; renewal logs per member.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. EXACT 4-TIER PRICING SECTION ==================== -->
+  <section id="pricing" class="py-16 sm:py-24 border-t border-white/5 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson-bright">Transparent INR Pricing</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          Simple Plans. Zero Hidden Charges.
+        </h2>
+        <p class="text-slate-400 mt-2.5 text-sm sm:text-base">
+          Choose the duration that fits your gym. Every plan includes full features, WhatsApp support, and a 7-day money-back guarantee.
+        </p>
+      </div>
+
+      <!-- 4-Column Pricing Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <!-- Plan 1: 1 Month -->
+        <div class="card-glow rounded-3xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold uppercase tracking-wider text-slate-300">1 Month</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/8 text-[10px] font-bold text-slate-300">Starter</span>
+            </div>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-mono font-extrabold text-4xl text-white">₹999</span>
+            </div>
+            <div class="text-xs font-mono text-slate-400 mt-1">Effective: ₹999 / month</div>
+            <p class="text-xs text-slate-400 mt-3 pb-4 border-b border-white/10">Great for trying out IRONPULSE live at your gym desk.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Unlimited Members</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Dual QR Join &amp; Attend</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> WhatsApp IDs &amp; Receipts</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Google Sheets Live Sync</li>
+            </ul>
+          </div>
+          <button onclick="openWhatsAppPlan('1 Month Plan', '₹999')" class="mt-7 w-full py-3 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-white font-bold text-sm transition-colors cursor-pointer">
+            Choose 1 Month
+          </button>
+        </div>
+
+        <!-- Plan 2: 3 Months -->
+        <div class="card-glow rounded-3xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold uppercase tracking-wider text-slate-200">3 Months</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emeraldLive/15 text-[10px] font-extrabold text-emeraldLive">Save ₹498</span>
+            </div>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-mono font-extrabold text-4xl text-white">₹2,499</span>
+            </div>
+            <div class="text-xs font-mono text-emeraldLive mt-1">Effective: ₹833 / month</div>
+            <p class="text-xs text-slate-400 mt-3 pb-4 border-b border-white/10">Ideal quarterly billing with instant savings.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Everything in 1 Month</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Custom Gym Branding</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Printable Desk QR Posters</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> WhatsApp &amp; Phone Support</li>
+            </ul>
+          </div>
+          <button onclick="openWhatsAppPlan('3 Months Plan', '₹2,499')" class="mt-7 w-full py-3 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-white font-bold text-sm transition-colors cursor-pointer">
+            Choose 3 Months
+          </button>
+        </div>
+
+        <!-- Plan 3: 6 Months -->
+        <div class="card-glow rounded-3xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold uppercase tracking-wider text-slate-200">6 Months</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emeraldLive/15 text-[10px] font-extrabold text-emeraldLive">Save ₹1,495</span>
+            </div>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-mono font-extrabold text-4xl text-white">₹4,499</span>
+            </div>
+            <div class="text-xs font-mono text-emeraldLive mt-1">Effective: ₹750 / month</div>
+            <p class="text-xs text-slate-400 mt-3 pb-4 border-b border-white/10">Half-yearly value plan for growing gyms.</p>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Everything in 3 Months</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Done-For-You Sheet Setup</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Offline Mode + Auto Sync</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Priority WhatsApp Support</li>
+            </ul>
+          </div>
+          <button onclick="openWhatsAppPlan('6 Months Plan', '₹4,499')" class="mt-7 w-full py-3 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-white font-bold text-sm transition-colors cursor-pointer">
+            Choose 6 Months
+          </button>
+        </div>
+
+        <!-- Plan 4: 1 Year (BEST VALUE) -->
+        <div class="rounded-3xl p-6 flex flex-col justify-between relative bg-gradient-to-b from-crimson/[0.18] via-surface to-surface border-2 border-crimson-bright shadow-[0_0_60px_-14px_rgba(255,42,75,0.5)] reveal">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 whitespace-nowrap">
+            <span class="px-3 py-1 rounded-full bg-crimson-bright text-white text-[10px] font-black uppercase tracking-wider shadow-lg">Best Value</span>
+            <span class="px-2.5 py-1 rounded-full bg-emeraldLive text-obsidian text-[10px] font-black uppercase tracking-wider">Save ₹3,989</span>
+          </div>
+
+          <div>
+            <div class="text-sm font-extrabold uppercase tracking-wider text-crimson-bright mt-1">1 Year Plan</div>
+            <div class="mt-3 flex items-baseline gap-1">
+              <span class="font-mono font-extrabold text-4xl text-white">₹7,999</span>
+            </div>
+            <div class="text-xs font-mono text-emeraldLive font-bold mt-1">Effective: ₹666 / month</div>
+
+            <!-- 2-Instalment Callout -->
+            <div class="mt-3.5 p-3 rounded-xl bg-amberAlert/12 border border-amberAlert/35 text-[11px] text-amber-200 leading-snug">
+              <strong class="text-amberAlert block uppercase tracking-wide mb-0.5">Easy 2-Instalment Option:</strong>
+              ₹4,199 at start + ₹4,199 after 6 months (by mutual agreement).
+            </div>
+
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> All Features Unlocked</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> 12-Month Price Lock</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> Max 5% Renewal Cap</li>
+              <li class="flex items-center gap-2"><span class="text-emeraldLive">&#10003;</span> 7-Day Full Refund Guarantee</li>
+            </ul>
+          </div>
+
+          <button onclick="openWhatsAppPlan('1 Year Best Value Plan', '₹7,999')" class="mt-7 w-full py-3.5 rounded-xl btn-liquid text-white font-extrabold text-sm cursor-pointer">
+            Get Best Value Plan &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Transparent Terms Bar -->
+      <div class="mt-8 rounded-2xl p-4 sm:p-5 glass border border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-300 reveal">
+        <span class="flex items-center gap-1.5"><span class="text-emeraldLive">&#10003;</span> UPI or Cash against receipt</span>
+        <span class="text-white/20 hidden sm:inline">&bull;</span>
+        <span class="flex items-center gap-1.5"><span class="text-emeraldLive">&#10003;</span> Zero hidden charges</span>
+        <span class="text-white/20 hidden sm:inline">&bull;</span>
+        <span class="flex items-center gap-1.5"><span class="text-emeraldLive">&#10003;</span> 12-Month Price Lock (max 5% renewal cap: ₹7,999 &rarr; max ₹8,399)</span>
+        <span class="text-white/20 hidden sm:inline">&bull;</span>
+        <span class="flex items-center gap-1.5"><span class="text-emeraldLive">&#10003;</span> 7-Day 100% Money-Back Guarantee</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ROI & REVENUE RECOVERY CALCULATOR ==================== -->
+  <section id="roi-calculator" class="py-16 sm:py-24 border-t border-white/5 scroll-mt-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-emeraldLive">ROI Calculator</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          Pays For Itself In Less Than a Week
+        </h2>
+        <p class="text-slate-400 mt-2.5 text-sm sm:text-base">
+          Slide your gym size to see how recovering just 8% missed renewals/pending fees compares to the ₹7,999/year IRONPULSE plan.
+        </p>
+      </div>
+
+      <div class="rounded-3xl p-6 sm:p-10 glass border border-white/10 shadow-2xl reveal">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-7">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <label for="calcMembers" class="text-sm font-bold text-slate-200">Active Gym Members</label>
+                <span id="calcMembersVal" class="font-mono font-bold text-lg text-white px-3 py-1 rounded-lg bg-white/5 border border-white/10">150</span>
+              </div>
+              <input id="calcMembers" type="range" min="30" max="500" step="10" value="150" oninput="updateRoiCalculator()" class="gym-slider" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5">
+                <span>30</span><span>250</span><span>500</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <label for="calcFee" class="text-sm font-bold text-slate-200">Average Monthly Fee (₹)</label>
+                <span id="calcFeeVal" class="font-mono font-bold text-lg text-emeraldLive px-3 py-1 rounded-lg bg-emeraldLive/10 border border-emeraldLive/20">₹1,200</span>
+              </div>
+              <input id="calcFee" type="range" min="500" max="3000" step="100" value="1200" oninput="updateRoiCalculator()" class="gym-slider" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5">
+                <span>₹500</span><span>₹1,500</span><span>₹3,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6 bg-obsidian/90 border border-white/10 space-y-5">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-slate-400 font-bold">Est. Monthly Revenue Recovered</div>
+              <div id="roiMonthlySaved" class="font-mono font-extrabold text-3xl sm:text-4xl text-emeraldLive mt-1">₹14,400</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Time Saved / Month</div>
+                <div id="roiHoursSaved" class="font-mono font-bold text-xl text-white mt-1">25 hrs</div>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Annual ROI vs ₹7,999</div>
+                <div id="roiAnnualMultiple" class="font-mono font-bold text-xl text-amberAlert mt-1">22x ROI</div>
+              </div>
+            </div>
+
+            <button onclick="openWhatsAppPlan('1 Year Best Value Plan (From ROI Calculator)', '₹7,999')" class="w-full py-3.5 rounded-xl btn-liquid text-white font-bold text-sm cursor-pointer">
+              Lock In ₹7,999/Year Plan &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. TRANSPARENT SERVICE AGREEMENT & TRUST SECTION ==================== -->
+  <section id="agreement" class="py-16 sm:py-24 border-t border-white/5 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson-bright">Written Trust &amp; Clarity</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          Backed by a Clear, Written Service Agreement
+        </h2>
+        <p class="text-slate-400 mt-2.5 text-sm sm:text-base">
+          No fine print, no lock-in traps. Every gym owner receives a straightforward 1-page agreement.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="text-2xl mb-3">&#128737;&#65039;</div>
+          <h3 class="font-display font-bold text-base text-white">7-Day Full Refund Guarantee</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+            Full refund within the first 7 days if the system does not work properly and the issue cannot be resolved.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="text-2xl mb-3">&#128274;</div>
+          <h3 class="font-display font-bold text-base text-white">100% Data Ownership &amp; Privacy</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+            Member data belongs solely to your gym. Never shared or sold; full member list export provided on discontinuation.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="text-2xl mb-3">&#128200;</div>
+          <h3 class="font-display font-bold text-base text-white">12-Month Price Lock (Max 5% Cap)</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+            Unchanged for 12 months. Max 5% renewal increase thereafter with prior notice and zero obligation to renew.
+          </p>
+        </div>
+
+        <div class="card-glow rounded-2xl p-6 reveal">
+          <div class="text-2xl mb-3">&#128222;</div>
+          <h3 class="font-display font-bold text-base text-white">Direct WhatsApp &amp; Phone Support</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+            Prompt support for routine issues over WhatsApp or phone so your gym desk never slows down.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center reveal">
+        <button onclick="openAgreementModal()" class="px-7 py-4 rounded-xl btn-liquid text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2.5 cursor-pointer">
+          <span>&#128196;</span> View &amp; Print Official Service Agreement
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-16 sm:py-24 border-t border-white/5 scroll-mt-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-crimson-bright">Common Questions</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal">
+        <div class="faq-item rounded-2xl bg-surface border border-white/8 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white cursor-pointer">
+            <span>Kya ye mobile aur PC dono pe chalega?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-slate-400 leading-relaxed">
+              Haan! IRONPULSE ek browser-based Web App hai jo Android, iPhone, Tablet aur Desktop/Laptop sab par chalta hai. Phone aur reception PC par ek saath 3-second live sync hota hai.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-surface border border-white/8 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white cursor-pointer">
+            <span>Internet band ho jaye toh kya hoga?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-slate-400 leading-relaxed">
+              Built-in Offline Mode ke karan Wi-Fi band hone par bhi aapka kaam nahi rukta. Jaise hi internet wapas aayega, saari entries automatically aapki Google Sheet me sync ho jayengi.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-surface border border-white/8 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white cursor-pointer">
+            <span>Annual plan me 2-instalment kaise milega?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-slate-400 leading-relaxed">
+              Service Agreement ke anusaar, ₹7,999 ka Annual Plan mutual agreement se 2 easy instalments me diya ja sakta hai — ₹4,199 start me aur ₹4,199 6 mahine baad.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-surface border border-white/8 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white cursor-pointer">
+            <span>Kya 7-day refund guarantee sach me hai?</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-slate-400 leading-relaxed">
+              Bilkul! Written Service Agreement ke Section 7 me likha hai ki agar pehle 7 din ke andar system theek se kaam na kare aur issue resolve na ho sake, toh 100% amount refund kar diya jayega.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER WITH ANIMATED LIQUID LOGO ==================== -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8">
+          <svg viewBox="0 0 64 64" class="w-full h-full">
+            <defs>
+              <clipPath id="footerHexClip">
+                <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" />
+              </clipPath>
+            </defs>
+            <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#111520" />
+            <g clip-path="url(#footerHexClip)">
+              <path class="liquid-wave-1" d="M0,34 Q16,42 32,34 T64,34 T96,34 T128,34 L128,68 L0,68 Z" fill="#ef233c" />
+            </g>
+            <path d="M16,32 L24,32 L28,21 L35,43 L39,32 L48,32" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div id="footerBrandName" class="font-brand font-extrabold text-base text-white leading-none">IRONPULSE</div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5">Gym Operating System</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-500">&copy; 2026 IRONPULSE. Built for Indian Gym Owners.</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button onclick="openWhatsAppPlan('Quick Inquiry', '')" aria-label="Chat on WhatsApp" class="wa-pulse fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#00e676] text-obsidian shadow-2xl flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </button>
+
+  <!-- MINI TOAST -->
+  <div id="miniToast" class="fixed bottom-24 right-5 z-50 px-4 py-3 rounded-xl bg-[#111622] border border-emeraldLive/40 text-xs sm:text-sm font-bold text-white shadow-2xl opacity-0 pointer-events-none translate-y-2 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emeraldLive"></span>
+    <span id="miniToastText">Ready!</span>
+  </div>
+
+  <!-- ==================== 9. INTERACTIVE PRINTABLE SERVICE AGREEMENT MODAL ==================== -->
+  <div id="agreementModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5">
+    <div class="bg-[#0e121b] border border-white/15 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3 bg-[#090c12]">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-white">Gym Member Management System — Service Agreement</h3>
+          <p class="text-xs text-slate-400">Fill details below (optional) &amp; click Print / Save as PDF for an A4 contract.</p>
+        </div>
+        <button onclick="closeAgreementModal()" class="w-9 h-9 rounded-lg bg-white/8 hover:bg-white/15 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-5 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed">
+        <!-- Fillable Parties Form -->
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-crimson-bright">Parties &amp; Plan Details (Auto-fills Printable Contract)</div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input type="text" id="agProviderName" placeholder="1. Service Provider Name" class="px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+            <input type="tel" id="agProviderMobile" placeholder="1. Service Provider Mobile" class="px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+            <input type="text" id="agGymName" placeholder="2. Client Gym Name" class="px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+            <input type="text" id="agOwnerName" placeholder="2. Gym Owner Name" class="px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+            <input type="text" id="agGymAddress" placeholder="2. Gym Address" class="px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+            <input type="tel" id="agGymMobile" placeholder="2. Gym Owner Mobile" class="px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Select Plan to Tick (&#10003;)</label>
+              <select id="agSelectedPlan" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson">
+                <option value="1m">1 Month — ₹999 (₹999/mo)</option>
+                <option value="3m">3 Months — ₹2,499 (₹833/mo)</option>
+                <option value="6m">6 Months — ₹4,499 (₹750/mo)</option>
+                <option value="1y" selected>1 Year (Best Value) — ₹7,999 (₹666/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Plan Start Date (DD/MM/YYYY)</label>
+              <input type="date" id="agStartDate" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/12 text-xs sm:text-sm text-white outline-none focus:border-crimson" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact Agreement Clauses -->
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div>
+            <strong class="text-white">1. Scope of Service:</strong> The system will manage the gym's member fees, membership expiry dates, and renewal reminders. Any additional service will be added only with the mutual consent of both parties.
+          </div>
+          <div>
+            <strong class="text-white">2. Pricing Plans:</strong>
+            <div class="mt-2 overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-white/15 text-xs">
+                <thead>
+                  <tr class="bg-white/5 text-white">
+                    <th class="p-2 border border-white/15">Plan</th>
+                    <th class="p-2 border border-white/15">Price</th>
+                    <th class="p-2 border border-white/15">Effective Monthly Cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="p-2 border border-white/15">&#9744; 1 Month</td><td class="p-2 border border-white/15 font-mono">₹999</td><td class="p-2 border border-white/15 font-mono">₹999</td></tr>
+                  <tr><td class="p-2 border border-white/15">&#9744; 3 Months</td><td class="p-2 border border-white/15 font-mono">₹2,499</td><td class="p-2 border border-white/15 font-mono">₹833</td></tr>
+                  <tr><td class="p-2 border border-white/15">&#9744; 6 Months</td><td class="p-2 border border-white/15 font-mono">₹4,499</td><td class="p-2 border border-white/15 font-mono">₹750</td></tr>
+                  <tr class="bg-crimson/10 text-white font-semibold"><td class="p-2 border border-white/15">&#9745; 1 Year (Best Value)</td><td class="p-2 border border-white/15 font-mono">₹7,999</td><td class="p-2 border border-white/15 font-mono">₹666</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <strong class="text-white">3. Payment Terms:</strong> Payment is due at the start of the plan, by UPI or cash, against a receipt. The annual plan may be paid in two instalments by mutual agreement — ₹4,199 at the start and ₹4,199 after six months. There are no hidden charges beyond the prices stated above.
+          </div>
+          <div>
+            <strong class="text-white">4. Price Revision:</strong> Prices will remain unchanged for the first 12 months. After one year, the renewal price may increase by a maximum of 5%. For example, the annual plan of ₹7,999 will renew at ₹8,399 for the following year. Any revised price will be communicated before renewal. If the gym does not accept the revised price, it is under no obligation to renew.
+          </div>
+          <div>
+            <strong class="text-white">5. Data Ownership and Privacy:</strong> All member data belongs to the gym. It will not be shared with or sold to any third party without the gym's permission, and will be used only to operate the system and provide support. On discontinuation, a copy of the member list will be provided to the gym on request.
+          </div>
+          <div>
+            <strong class="text-white">6. Support:</strong> Support for routine issues will be provided over WhatsApp or phone, and every effort will be made to resolve issues promptly. The gym is responsible for its own phone and internet connection.
+          </div>
+          <div>
+            <strong class="text-white">7. Termination and Refund:</strong> There is no obligation to renew after the plan ends. If, within the first 7 days, the system does not work properly and the issue cannot be resolved, the full amount paid will be refunded. After that period, no refund will be payable for the unused portion of the plan if the gym chooses to discontinue.
+          </div>
+          <div>
+            <strong class="text-white">8. Amendments:</strong> Any change to this agreement will be made only with the mutual consent of both parties. Any concern will be resolved amicably through discussion.
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-4 border-t border-white/10 bg-[#090c12] flex flex-wrap items-center justify-end gap-3">
+        <button onclick="closeAgreementModal()" class="px-4 py-2.5 rounded-xl bg-white/8 hover:bg-white/15 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer">
+          Close
+        </button>
+        <button onclick="printServiceAgreement()" class="px-5 py-2.5 rounded-xl btn-liquid text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+          &#128424; Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    /* =========================================================================
+       EASY SELLER CONFIGURATION — EDIT YOUR DETAILS HERE
+       ========================================================================= */
+    const SALES_CONFIG = {
+      brandName: "IRONPULSE",
+      providerName: "",
+      // Replace with your own WhatsApp number with country code (e.g. 919876543210)
+      whatsappNumber: "918368853827",
+      demoUrl: "#live-preview"
+    };
+
+    function formatDateIN(isoDate) {
+      if (!isoDate) return "____ / ____ / ________";
+      const parts = String(isoDate).split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]} / ${parts[1]} / ${parts[0]}`;
+    }
+
+    /* =========================================================================
+       WHATSAPP CTA HANDLER
+       ========================================================================= */
+    function openWhatsAppPlan(planName, price) {
+      const priceText = price ? ` (${price})` : "";
+      const msg =
+        `Hi! I am interested in *${SALES_CONFIG.brandName} — Gym Operating System*.\n` +
+        `Selected Option: *${planName}${priceText}*\n` +
+        `Please share the live demo & setup details for my gym.`;
+      window.open(`https://wa.me/${SALES_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    /* =========================================================================
+       MOBILE MENU TOGGLE
+       ========================================================================= */
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById("mobileMenu");
+      const openIcon = document.getElementById("menuIconOpen");
+      const closeIcon = document.getElementById("menuIconClose");
+      const isHidden = typeof forceState === "boolean" ? !forceState : menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      openIcon.classList.toggle("hidden", isHidden);
+      closeIcon.classList.toggle("hidden", !isHidden);
+    }
+
+    /* =========================================================================
+       INTERACTIVE APP PREVIEW WIDGET
+       ========================================================================= */
+    function switchPreviewTab(tabKey, btnEl) {
+      ["admin", "attend", "whatsapp"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("hidden", k !== tabKey);
+      });
+      document.querySelectorAll(".preview-tab").forEach(btn => {
+        btn.classList.remove("bg-crimson", "text-white");
+        btn.classList.add("text-slate-400");
+      });
+      if (btnEl) {
+        btnEl.classList.add("bg-crimson", "text-white");
+        btnEl.classList.remove("text-slate-400");
+      }
+      const pathMap = { admin: "/admin", attend: "/?attend=1", whatsapp: "/whatsapp-auto" };
+      document.getElementById("previewUrlPath").textContent = pathMap[tabKey] || "/admin";
+    }
+
+    function simulateQrCheckin() {
+      const raw = (document.getElementById("simPhoneInput").value || "").replace(/\D/g, "");
+      const phone = raw.length >= 10 ? raw.slice(-10) : "9876543210";
+      document.getElementById("simPhoneEcho").textContent = phone;
+      document.getElementById("qrSimBefore").classList.add("hidden");
+      document.getElementById("qrSimAfter").classList.remove("hidden");
+      showMiniToast("Attendance Synced to Google Sheet in 0.8s!");
+    }
+
+    function resetQrSim() {
+      document.getElementById("qrSimAfter").classList.add("hidden");
+      document.getElementById("qrSimBefore").classList.remove("hidden");
+    }
+
+    let toastTimer = null;
+    function showMiniToast(text) {
+      const el = document.getElementById("miniToast");
+      document.getElementById("miniToastText").textContent = text;
+      el.classList.remove("opacity-0", "translate-y-2");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+      }, 2600);
+    }
+
+    /* =========================================================================
+       ROI CALCULATOR (VS ₹7,999/YEAR PLAN)
+       ========================================================================= */
+    function updateRoiCalculator() {
+      const members = Number(document.getElementById("calcMembers").value);
+      const avgFee = Number(document.getElementById("calcFee").value);
+
+      const monthlySaved = Math.round(members * 0.08 * avgFee);
+      const hoursSaved = Math.max(6, Math.round((members * 10) / 60));
+      const annualRoi = Math.max(1, Math.round((monthlySaved * 12) / 7999));
+
+      document.getElementById("calcMembersVal").textContent = members;
+      document.getElementById("calcFeeVal").textContent = "₹" + avgFee.toLocaleString("en-IN");
+      document.getElementById("roiMonthlySaved").textContent = "₹" + monthlySaved.toLocaleString("en-IN");
+      document.getElementById("roiHoursSaved").textContent = hoursSaved + " hrs";
+      document.getElementById("roiAnnualMultiple").textContent = annualRoi + "x ROI";
+    }
+
+    /* =========================================================================
+       SERVICE AGREEMENT MODAL & A4 PRINTABLE CONTRACT
+       ========================================================================= */
+    function openAgreementModal() {
+      const modal = document.getElementById("agreementModal");
+      if (!document.getElementById("agProviderName").value && SALES_CONFIG.providerName) {
+        document.getElementById("agProviderName").value = SALES_CONFIG.providerName;
+      }
+      if (!document.getElementById("agProviderMobile").value && SALES_CONFIG.whatsappNumber && SALES_CONFIG.whatsappNumber !== "918368853827") {
+        document.getElementById("agProviderMobile").value = SALES_CONFIG.whatsappNumber;
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAgreementModal() {
+      const modal = document.getElementById("agreementModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function printServiceAgreement() {
+      const pName = document.getElementById("agProviderName").value.trim() || "______________________";
+      const pMob = document.getElementById("agProviderMobile").value.trim() || "______________________";
+      const gName = document.getElementById("agGymName").value.trim() || "______________________";
+      const oName = document.getElementById("agOwnerName").value.trim() || "______________________";
+      const gAddr = document.getElementById("agGymAddress").value.trim() || "______________________________________________";
+      const gMob = document.getElementById("agGymMobile").value.trim() || "______________________";
+      const selPlan = document.getElementById("agSelectedPlan").value;
+      const startDate = formatDateIN(document.getElementById("agStartDate").value);
+
+      const tick = (code) => (selPlan === code ? "&#9745;" : "&#9744;");
+
+      const w = window.open("", "_blank");
+      if (!w) {
+        showMiniToast("Please allow pop-ups to print the Service Agreement.");
+        return;
+      }
+
+      w.document.write(`<!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8" />
+        <title>Gym Member Management System — Service Agreement</title>
+        <style>
+          @page { size: A4; margin: 16mm; }
+          body { font-family: "Segoe UI", Arial, sans-serif; color: #111; line-height: 1.48; font-size: 12.5px; max-width: 780px; margin: 0 auto; padding: 12px; }
+          h1 { font-size: 20px; text-align: center; margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+          h2 { font-size: 14px; text-align: center; margin: 0 0 14px; font-weight: 600; color: #333; }
+          h3 { font-size: 13px; margin: 12px 0 4px; text-transform: uppercase; }
+          p { margin: 4px 0 8px; }
+          .parties { border: 1px solid #222; padding: 10px 12px; margin-bottom: 12px; }
+          table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+          th, td { border: 1px solid #222; padding: 6px 10px; text-align: left; }
+          th { background: #f2f2f2; }
+          .sigs { display: flex; justify-content: space-between; gap: 30px; margin-top: 26px; }
+          .sig-box { flex: 1; border-top: 1px solid #222; padding-top: 8px; }
+          .sig-line { margin-top: 18px; }
+        </style>
+      </head>
+      <body>
+        <h1>Gym Member Management System</h1>
+        <h2>Service Agreement (${SALES_CONFIG.brandName})</h2>
+
+        <div class="parties">
+          <p><strong>This agreement is between:</strong></p>
+          <p><strong>1. Service Provider:</strong> Name: ${pName} &nbsp;&nbsp; Mobile: ${pMob}</p>
+          <p><strong>2. Client (Gym):</strong> Gym Name: ${gName} &nbsp;&nbsp; Owner Name: ${oName}<br/>
+          Address: ${gAddr} &nbsp;&nbsp; Mobile: ${gMob}</p>
+        </div>
+
+        <h3>1. Scope of Service</h3>
+        <p>The system will manage the gym's member fees, membership expiry dates, and renewal reminders. Any additional service will be added only with the mutual consent of both parties.</p>
+
+        <h3>2. Pricing Plans</h3>
+        <table>
+          <thead>
+            <tr><th>Plan</th><th>Price</th><th>Effective Monthly Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>${tick("1m")} 1 Month</td><td>₹999</td><td>₹999</td></tr>
+            <tr><td>${tick("3m")} 3 Months</td><td>₹2,499</td><td>₹833</td></tr>
+            <tr><td>${tick("6m")} 6 Months</td><td>₹4,499</td><td>₹750</td></tr>
+            <tr><td><strong>${tick("1y")} 1 Year (Best Value)</strong></td><td><strong>₹7,999</strong></td><td><strong>₹666</strong></td></tr>
+          </tbody>
+        </table>
+        <p>The selected plan is marked with a tick (&#10003;). &nbsp;&nbsp; <strong>Plan start date:</strong> ${startDate}</p>
+
+        <h3>3. Payment Terms</h3>
+        <p>Payment is due at the start of the plan, by UPI or cash, against a receipt. The annual plan may be paid in two instalments by mutual agreement — ₹4,199 at the start and ₹4,199 after six months. There are no hidden charges beyond the prices stated above.</p>
+
+        <h3>4. Price Revision</h3>
+        <p>Prices will remain unchanged for the first 12 months. After one year, the renewal price may increase by a maximum of 5%. For example, the annual plan of ₹7,999 will renew at ₹8,399 for the following year. Any revised price will be communicated before renewal. If the gym does not accept the revised price, it is under no obligation to renew.</p>
+
+        <h3>5. Data Ownership and Privacy</h3>
+        <p>All member data belongs to the gym. It will not be shared with or sold to any third party without the gym's permission, and will be used only to operate the system and provide support. On discontinuation, a copy of the member list will be provided to the gym on request.</p>
+
+        <h3>6. Support</h3>
+        <p>Support for routine issues will be provided over WhatsApp or phone, and every effort will be made to resolve issues promptly. The gym is responsible for its own phone and internet connection.</p>
+
+        <h3>7. Termination and Refund</h3>
+        <p>There is no obligation to renew after the plan ends. If, within the first 7 days, the system does not work properly and the issue cannot be resolved, the full amount paid will be refunded. After that period, no refund will be payable for the unused portion of the plan if the gym chooses to discontinue.</p>
+
+        <h3>8. Amendments</h3>
+        <p>Any change to this agreement will be made only with the mutual consent of both parties. Any concern will be resolved amicably through discussion.</p>
+
+        <p style="margin-top:14px;"><strong>Both parties have read and understood the terms above.</strong></p>
+
+        <div class="sigs">
+          <div class="sig-box">
+            <strong>Service Provider</strong>
+            <div class="sig-line">Name: ${pName}</div>
+            <div class="sig-line">Signature: ______________________</div>
+            <div class="sig-line">Date: ______________________</div>
+          </div>
+          <div class="sig-box">
+            <strong>Gym Owner</strong>
+            <div class="sig-line">Name: ${oName}</div>
+            <div class="sig-line">Signature: ______________________</div>
+            <div class="sig-line">Date: ______________________</div>
+          </div>
+        </div>
+        <script>window.onload = () => window.print();<\/script>
+      </body>
+      </html>`);
+      w.document.close();
+    }
+
+    /* =========================================================================
+       FAQ ACCORDION & INIT
+       ========================================================================= */
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("navBrandName").textContent = SALES_CONFIG.brandName;
+      document.getElementById("footerBrandName").textContent = SALES_CONFIG.brandName;
+      updateRoiCalculator();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
